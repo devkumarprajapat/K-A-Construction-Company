@@ -40,22 +40,10 @@ input:focus,textarea:focus{outline:2px solid #FB923C;outline-offset:1px}
 @keyframes cgtie{0%,3%{opacity:0;transform:scale(0)}6%{opacity:1;transform:scale(1.4)}8%{transform:scale(1)}88%{opacity:1}96%,100%{opacity:0}}
 @media (max-width: 860px){.cage-wrap{flex:1 1 100% !important;padding:0 0 32px !important}.cage-wrap svg{max-width:210px !important}}
 
-.worker .w-leg-l{transform-origin:36px 62px}.worker .w-leg-r{transform-origin:44px 62px}.worker .w-arm-b{transform-origin:31px 41px}.worker .w-arm-f{transform-origin:49px 41px}.worker .w-fig{transition:transform .25s ease}
-.worker.walking .w-leg-l,.worker.walking .w-arm-f{animation:wswing .42s ease-in-out infinite alternate}
-.worker.walking .w-leg-r,.worker.walking .w-arm-b{animation:wswing .42s ease-in-out infinite alternate-reverse}
-.worker.walking .w-fig{animation:wbob .21s ease-in-out infinite alternate}
-.worker.walking .w-mesh{opacity:0}
-.worker .w-mesh{transition:opacity .3s}.worker svg{filter:drop-shadow(0 0 1.2px rgba(255,255,255,.9)) drop-shadow(0 2px 3px rgba(0,0,0,.25))}
-.worker.working .w-fig{transform:translateY(5px)}
-.worker.working .w-leg-l{transform:rotate(14deg)}.worker.working .w-leg-r{transform:rotate(-10deg)}
-.worker.working .w-arm-f{animation:wtwist .32s ease-in-out infinite alternate}
-.worker.working .w-spark{animation:wspark .64s steps(2) infinite}
-@keyframes wswing{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
-@keyframes wbob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
-@keyframes wtwist{from{transform:rotate(-6deg)}to{transform:rotate(26deg)}}
-@keyframes wspark{0%{opacity:1}100%{opacity:.15}}
-@media (max-width: 640px){.worker-track{bottom:4px !important}.worker svg{width:68px !important;height:76px !important}}
-@media (prefers-reduced-motion: reduce){.worker *{animation:none !important}.cg{animation:none !important}.mesh,.rise,.rise2,.rise3,.pulse{animation:none}.lift,.pin,.btn{transition:none}}
+
+.tip-busy{animation:tipspin .5s ease-in-out infinite alternate}
+@keyframes tipspin{from{transform:rotate(-25deg) scale(1)}to{transform:rotate(25deg) scale(1.15)}}
+@media (prefers-reduced-motion: reduce){.tip-busy{animation:none !important}.cg{animation:none !important}.mesh,.rise,.rise2,.rise3,.pulse{animation:none}.lift,.pin,.btn{transition:none}}
 </style>
 
 <style>html{scroll-behavior:smooth}*{box-sizing:border-box}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}</style>
@@ -619,28 +607,14 @@ input:focus,textarea:focus{outline:2px solid #FB923C;outline-offset:1px}
   </footer>
 </section>
 
-<!--WORKER-->
-<div aria-hidden="true" id="worker-track" class="worker-track" style="position: fixed; left: 0; bottom: 8px; z-index: 9; pointer-events: none; transform: translateX(12px); transition: transform 0.12s linear">
-  <div id="worker" class="worker working" style="transform: scaleX(1)">
-      <svg viewBox="0 0 90 100" width="90" height="100" style="overflow: visible; display: block">
-        <ellipse cx="40" cy="97" rx="20" ry="3" fill="#000" opacity="0.18"></ellipse>
-        <g class="w-mesh"><path d="M58 84H86M58 92H86M62 80V96M70 80V96M78 80V96" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round"></path><path class="w-spark" d="M67 89l6 6M73 89l-6 6" stroke="#1C1917" stroke-width="1.8" stroke-linecap="round"></path></g>
-        <g class="w-fig">
-          <g class="w-leg w-leg-l"><path d="M36 62L34 90" stroke="#3F3F46" stroke-width="7" stroke-linecap="round"></path><path d="M30 92h8" stroke="#1C1917" stroke-width="5" stroke-linecap="round"></path></g>
-          <g class="w-leg w-leg-r"><path d="M44 62L46 90" stroke="#52525B" stroke-width="7" stroke-linecap="round"></path><path d="M44 92h8" stroke="#1C1917" stroke-width="5" stroke-linecap="round"></path></g>
-          <g class="w-arm w-arm-b"><path d="M31 41L28 58" stroke="#EA580C" stroke-width="6" stroke-linecap="round"></path></g>
-          <rect x="27" y="35" width="26" height="30" rx="6" fill="#F97316"></rect>
-          <path d="M28 50H52M28 56H52" stroke="#FDE68A" stroke-width="2.6"></path>
-          <path d="M40 35V65" stroke="#C2410C" stroke-width="1.2"></path>
-          <circle cx="40" cy="26" r="8" fill="#C68642"></circle>
-          <path d="M31 25a9 9 0 0 1 18 0z" fill="#FACC15"></path><path d="M29 25h22" stroke="#EAB308" stroke-width="2.4" stroke-linecap="round"></path>
-          <circle cx="43" cy="27" r="1" fill="#1C1917"></circle>
-          <g class="w-arm w-arm-f"><path d="M49 41L54 56" stroke="#F97316" stroke-width="6" stroke-linecap="round"></path><circle cx="54.5" cy="57" r="3" fill="#C68642"></circle><path d="M55 58L63 68" stroke="#71717A" stroke-width="2.4" stroke-linecap="round"></path><path d="M63 68q4 4 0 7" stroke="#71717A" stroke-width="2" fill="none" stroke-linecap="round"></path><path d="M52 55l5 5" stroke="#1C1917" stroke-width="4" stroke-linecap="round"></path></g>
-        </g>
-      </svg>
+<!--PROGRESS-->
+<div aria-hidden="true" style="position: fixed; left: 0; right: 0; top: 3px; height: 8px; z-index: 20; pointer-events: none; background: rgba(28,25,23,0.35)">
+  <div id="rebar-fill" class="rebar-fill" style="position: relative; height: 100%; width: 0%; background: #EA580C; background-image: repeating-linear-gradient(115deg, transparent 0 6px, rgba(255,255,255,0.45) 6px 8px); box-shadow: 0 1px 4px rgba(234,88,12,0.5); transition: width 0.15s linear">
+    <span id="rebar-tip" style="position: absolute; right: -7px; top: -3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid #EA580C; box-sizing: border-box"></span>
   </div>
+  <div id="rebar-ties" style="display: contents"><span data-at="25" style="position: absolute; left: 25%; top: -3px; width: 2px; height: 14px; background: rgba(255,255,255,0.25); transform: rotate(35deg); transition: background 0.3s"></span><span data-at="50" style="position: absolute; left: 50%; top: -3px; width: 2px; height: 14px; background: rgba(255,255,255,0.25); transform: rotate(35deg); transition: background 0.3s"></span><span data-at="75" style="position: absolute; left: 75%; top: -3px; width: 2px; height: 14px; background: rgba(255,255,255,0.25); transform: rotate(35deg); transition: background 0.3s"></span></div>
 </div>
-<!--/WORKER-->
+<!--/PROGRESS-->
 <a href="https://wa.me/919571704122" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" class="pulse" style="position: fixed; right: 20px; bottom: 20px; width: 56px; height: 56px; border-radius: 50%; background: #EA580C; display: flex; align-items: center; justify-content: center; z-index: 10">
   <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"></path><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"></path></svg>
 </a>
@@ -778,24 +752,23 @@ input:focus,textarea:focus{outline:2px solid #FB923C;outline-offset:1px}
   render();
 })();
 (function () {
-  var track = document.getElementById('worker-track'), w = document.getElementById('worker');
-  if (!track || !w) return;
-  var last = window.scrollY || 0, timer = null, ticking = false;
-  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-  function place(walking) {
-    var y = window.scrollY || 0, h = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    var x = 12 + (y / h) * Math.max(0, window.innerWidth - 200);
-    track.style.transform = 'translateX(' + Math.round(x) + 'px)';
-    if (walking) { w.style.transform = 'scaleX(' + (y >= last ? 1 : -1) + ')'; }
-    w.className = 'worker ' + (walking && !reduce.matches ? 'walking' : 'working');
-    last = y;
+  var fill = document.getElementById('rebar-fill'), tip = document.getElementById('rebar-tip'), ties = document.getElementById('rebar-ties');
+  if (!fill) return;
+  ties.innerHTML = [25, 50, 75].map(function (at) { return '<span data-at="' + at + '" style="position: absolute; left: ' + at + '%; top: -3px; width: 2px; height: 14px; background: rgba(255,255,255,0.25); transform: rotate(35deg); transition: background 0.3s"></span>'; }).join('');
+  var timer = null, ticking = false;
+  function update() {
+    var y = window.scrollY || 0, h = Math.max(1, document.documentElement.scrollHeight - window.innerHeight), pct = Math.min(100, y / h * 100);
+    fill.style.width = pct + '%';
+    ties.querySelectorAll('[data-at]').forEach(function (s) { s.style.background = pct >= +s.getAttribute('data-at') ? '#fff' : 'rgba(255,255,255,0.25)'; });
+    return pct;
   }
   window.addEventListener('scroll', function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; place(true); }); }
-    clearTimeout(timer); timer = setTimeout(function () { w.className = 'worker working'; }, 260);
+    tip.className = '';
+    if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); }
+    clearTimeout(timer); timer = setTimeout(function () { if (update() > 0) tip.className = 'tip-busy'; }, 260);
   }, { passive: true });
-  window.addEventListener('resize', function () { place(false); });
-  place(false);
+  window.addEventListener('resize', update);
+  update();
 })();
 
 </script>
