@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steel weight calculator — K A Construction Company, Jaipur</title>
+<meta name="description" content="Free steel (rebar) weight calculator: pick bar size 8–40 mm, number of bars and length to get total weight in kg and tonnes. By K A Construction Company, Jaipur.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;500;600;700&amp;family=Hind:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F2EE}
+a{color:#C2410C}a:hover{color:#9A3412}
+.nav a{color:#E7E5E4;text-decoration:none;transition:color .2s}.nav a:hover{color:#FDBA74}
+.mesh{animation:drift 9s linear infinite}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(56px,56px)}}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.rise2{animation:rise .8s .15s cubic-bezier(.2,.7,.2,1) both}
+.rise3{animation:rise .8s .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.lift{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.lift:hover{transform:translateY(-6px);box-shadow:0 18px 40px -18px rgba(28,25,23,.35);border-color:#EA580C !important}
+.pin{transition:transform .3s cubic-bezier(.3,1.6,.5,1);transform-origin:200px 168px}
+.proj:hover .pin{transform:translateY(-10px) scale(1.08)}
+.btn{transition:transform .15s ease,background .2s ease}.btn:hover{transform:translateY(-2px)}
+.pulse{animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(234,88,12,.55)}70%{box-shadow:0 0 0 16px rgba(234,88,12,0)}100%{box-shadow:0 0 0 0 rgba(234,88,12,0)}}
+input:focus,textarea:focus{outline:2px solid #FB923C;outline-offset:1px}
+
+.nav-links a{white-space:nowrap}
+@media (max-width: 860px){.nav-links{display:none !important}}
+@media (max-width: 640px){.wrap{padding-left:18px !important;padding-right:18px !important}.stats{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.hero-pad{padding:56px 0 40px !important}.eyebrow{letter-spacing:.06em !important;font-size:12px !important}section.wrap,.wrap[style*="padding: 96px"]{padding-top:64px !important;padding-bottom:64px !important}}
+
+.cg{animation-duration:9s;animation-iteration-count:infinite;animation-timing-function:ease-out}
+.cg-bar{animation-name:cgbar}
+.cg-ring{stroke-dasharray:100;stroke-dashoffset:0;animation-name:cgring}
+.cg-tie{animation-name:cgtie}
+@keyframes cgbar{0%{opacity:0;transform:translateY(40px)}6%{opacity:1;transform:translateY(0)}88%{opacity:1}96%,100%{opacity:0}}
+@keyframes cgring{0%,2%{stroke-dashoffset:100;opacity:1}8%{stroke-dashoffset:0}88%{opacity:1;stroke-dashoffset:0}96%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes cgtie{0%,3%{opacity:0;transform:scale(0)}6%{opacity:1;transform:scale(1.4)}8%{transform:scale(1)}88%{opacity:1}96%,100%{opacity:0}}
+@media (max-width: 860px){.cage-wrap{display:none !important}}
+@media (prefers-reduced-motion: reduce){.cg{animation:none !important}.mesh,.rise,.rise2,.rise3,.pulse{animation:none}.lift,.pin,.btn{transition:none}}
+</style>
+
+<style>*{box-sizing:border-box}</style>
+</head>
+<body>
+<div style="font-family: Inter, Hind, system-ui, sans-serif; color: #1C1917; background: #F4F2EE; min-height: 100vh">
+<header style="background: #1C1917">
+  <div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 20px 24px">
+    <nav class="nav" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+      <a href="index.html" style="display: flex; align-items: center; gap: 12px">
+        <svg role="img" aria-label="K A Construction Company logo" width="48" height="48" viewBox="0 0 48 48" stroke-linecap="round"><rect width="48" height="48" rx="6" fill="#EA580C"></rect><path d="M8 10H40" stroke="#fff" stroke-width="4"></path><path d="M12 7.5l2 5M17 7.5l2 5M22 7.5l2 5M27 7.5l2 5M32 7.5l2 5M37 7.5l2 5" stroke="#EA580C" stroke-width="1.4"></path><text x="24" y="30.5" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="21" fill="#fff" letter-spacing="1">KA</text><path d="M8 38H40" stroke="#fff" stroke-width="4"></path><path d="M12 35.5l2 5M17 35.5l2 5M22 35.5l2 5M27 35.5l2 5M32 35.5l2 5M37 35.5l2 5" stroke="#EA580C" stroke-width="1.4"></path></svg>
+        <span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; color: #fff; letter-spacing: 0.02em">K A CONSTRUCTION</span><span style="font-size: 11px; font-weight: 600; color: #FDBA74; letter-spacing: 0.28em">COMPANY · JAIPUR</span></span>
+      </a>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: 15px; font-weight: 500">
+        <a href="index.html">← <span data-i18n="back"></span></a>
+        <div role="group" aria-label="Language / भाषा" style="display: flex; padding: 3px; border-radius: 999px; background: #292524; border: 1px solid #44403C"><button type="button" id="btn-en" style="min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 700; ">EN</button><button type="button" id="btn-hi" style="min-height: 38px; padding: 0 14px; border: 0; border-radius: 999px; cursor: pointer; font-family: Hind, sans-serif; font-size: 15px; font-weight: 700; ">हिंदी</button></div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 96px">
+  <p style="margin: 0 0 12px; color: #C2410C; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase"><span data-i18n="eyebrow"></span></p>
+  <h1 style="margin: 0 0 12px; font-family: 'Space Grotesk', Hind, sans-serif; font-size: clamp(34px, 5vw, 56px); line-height: 1.05"><span data-i18n="title"></span></h1>
+  <p style="margin: 0 0 40px; font-size: 18px; line-height: 1.6; color: #57534E; max-width: 640px"><span data-i18n="sub"></span></p>
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+    <div style="flex: 1 1 520px; min-width: 0; background: #fff; border: 1px solid #E7E5E4; border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 22px">
+      <div>
+        <p style="margin: 0 0 10px; font-size: 14px; font-weight: 600"><span data-i18n="barSize"></span></p>
+        <div role="group" aria-label="Bar size" style="display: flex; flex-wrap: wrap; gap: 8px">
+          <div id="tool-sizes" style="display: contents"></div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 24px; background: #F4F2EE; border-radius: 8px; padding: 16px 20px">
+        <svg aria-hidden="true" width="120" height="120" viewBox="0 0 120 120" style="flex: none"><circle cx="60" cy="60" id="c-rib" r="30" fill="none" stroke="#C2410C" stroke-width="3" stroke-dasharray="4 5"></circle><circle cx="60" cy="60" id="c-bar" r="25" fill="#EA580C"></circle><circle cx="52" cy="52" id="c-hl" r="7" fill="#fff" opacity="0.25"></circle></svg>
+        <div><p style="margin: 0; font-family: 'Space Grotesk', Hind, sans-serif; font-weight: 700; font-size: 32px; white-space: nowrap">Ø <span id="v-d"></span> mm</p><p style="margin: 4px 0 0; color: #57534E"><span id="v-perM"></span> <span data-i18n="kgPerM"></span></p></div>
+      </div>
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600"><span style="display: flex; justify-content: space-between; gap: 12px"><span><span data-i18n="numBars"></span></span><span style="color: #C2410C"><span id="v-n"></span></span></span><input type="range" min="1" max="1000" id="c-n" value="100" style="width: 100%; accent-color: #EA580C"></label>
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600"><span style="display: flex; justify-content: space-between; gap: 12px"><span><span data-i18n="barLen"></span></span><span style="color: #C2410C"><span id="v-len"></span> m</span></span><input type="range" min="1" max="12" id="c-len" value="12" style="width: 100%; accent-color: #EA580C"></label>
+    </div>
+    <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <div style="background: #1C1917; color: #fff; border-radius: 10px; padding: 28px">
+        <p style="margin: 0; font-size: 14px; color: #A8A29E"><span data-i18n="totalWeight"></span></p>
+        <p style="margin: 6px 0 0; font-family: 'Space Grotesk', Hind, sans-serif; font-weight: 700; font-size: 52px; line-height: 1; color: #FB923C"><span id="v-kg"></span> kg</p>
+        <p style="margin: 10px 0 0; font-size: 18px; color: #D6D3D1">= <span id="v-tonnes"></span> <span data-i18n="tonnes"></span></p>
+        <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid #44403C; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #D6D3D1">
+          <p style="margin: 0"><span data-i18n="totalLen"></span>: <strong style="color: #fff"><span id="v-totalM"></span> m</strong></p>
+          <p style="margin: 0"><span data-i18n="perBar"></span>: <strong style="color: #fff"><span id="v-perBar"></span> kg</strong></p>
+        </div>
+      </div>
+      <a href="index.html#contact" class="btn" style="display: block; text-align: center; background: #EA580C; color: #fff; text-decoration: none; font-weight: 600; padding: 16px; border-radius: 6px"><span data-i18n="cta"></span></a>
+      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #78716C"><span data-i18n="note"></span></p>
+    </div>
+  </div>
+</main>
+<footer style="background: #1C1917; color: #A8A29E">
+  <div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px">
+    <span>© 2026 K A Construction Company, Jaipur · GSTIN 08AARFK7409G1ZY</span><a href="tel:+919571704122" style="color: #fff">+91 95717 04122</a>
+  </div>
+</footer>
+</div>
+<script>
+(function () {
+  var T = {
+      en: { back: 'Back to home', eyebrow: 'Free tool', title: 'Steel weight calculator', sub: 'Pick a bar size, set how many bars and how long they are, and see how much steel your job needs.', barSize: 'Bar size (mm)', kgPerM: 'kg per metre', numBars: 'Number of bars', barLen: 'Length of each bar', totalWeight: 'Total steel weight', tonnes: 'tonnes', totalLen: 'Total length', perBar: 'Weight of one bar', cta: 'Need this steel tied? Get a quote', note: 'Uses the standard formula D² ÷ 162 kg per metre. For quick estimates only; check final quantities with your structural engineer.' },
+      hi: { back: 'होम पर वापस', eyebrow: 'मुफ़्त टूल', title: 'सरिया वज़न कैलकुलेटर', sub: 'सरिये का साइज़ चुनें, संख्या और लंबाई सेट करें, और देखें आपके काम में कितना सरिया लगेगा।', barSize: 'सरिया साइज़ (mm)', kgPerM: 'kg प्रति मीटर', numBars: 'सरियों की संख्या', barLen: 'हर सरिये की लंबाई', totalWeight: 'कुल सरिया वज़न', tonnes: 'टन', totalLen: 'कुल लंबाई', perBar: 'एक सरिये का वज़न', cta: 'यह सरिया बँधवाना है? कोटेशन लें', note: 'मानक फ़ॉर्मूला D² ÷ 162 kg प्रति मीटर। केवल अनुमान के लिए; अंतिम मात्रा अपने स्ट्रक्चरल इंजीनियर से जाँच लें।' }
+    };
+  var lang = 'en', dia = 16;
+  try { lang = localStorage.getItem('ka-lang') === 'hi' ? 'hi' : 'en'; } catch (e) {}
+  function $(id) { return document.getElementById(id); }
+  function render() {
+    var hi = lang === 'hi', t = hi ? T.hi : T.en;
+    document.documentElement.lang = hi ? 'hi' : 'en';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t[el.getAttribute('data-i18n')]; });
+    $('btn-en').style.background = hi ? 'transparent' : '#EA580C'; $('btn-en').style.color = hi ? '#D6D3D1' : '#fff'; $('btn-en').setAttribute('aria-pressed', !hi);
+    $('btn-hi').style.background = hi ? '#EA580C' : 'transparent'; $('btn-hi').style.color = hi ? '#fff' : '#D6D3D1'; $('btn-hi').setAttribute('aria-pressed', hi);
+    $('tool-sizes').innerHTML = [8, 10, 12, 16, 20, 25, 32, 40].map(function (d) { var on = d === dia;
+      return '<button type="button" data-dia="' + d + '" aria-pressed="' + on + '" style="min-width: 56px; min-height: 46px; padding: 0 12px; border-radius: 999px; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 700; background: ' + (on ? '#EA580C' : '#fff') + '; color: ' + (on ? '#fff' : '#1C1917') + '; border: 1px solid ' + (on ? '#EA580C' : '#D6D3D1') + '">' + d + '</button>'; }).join('');
+    var n = +$('c-n').value, len = +$('c-len').value, perM = dia * dia / 162, kg = perM * n * len;
+    $('c-bar').setAttribute('r', 8 + dia * 1.05); $('c-rib').setAttribute('r', 13 + dia * 1.05); $('c-hl').setAttribute('r', 2 + dia * 0.3);
+    var v = { d: dia, perM: perM.toFixed(3), n: n, len: len, kg: Math.round(kg).toLocaleString('en-IN'), tonnes: (kg / 1000).toFixed(2), totalM: (n * len).toLocaleString('en-IN'), perBar: (perM * len).toFixed(2) };
+    Object.keys(v).forEach(function (k) { $('v-' + k).textContent = v[k]; });
+  }
+  function setLang(l) { lang = l; try { localStorage.setItem('ka-lang', l); } catch (e) {} render(); }
+  $('btn-en').addEventListener('click', function () { setLang('en'); });
+  $('btn-hi').addEventListener('click', function () { setLang('hi'); });
+  $('tool-sizes').addEventListener('click', function (e) { var b = e.target.closest('[data-dia]'); if (b) { dia = +b.getAttribute('data-dia'); render(); } });
+  ['c-n', 'c-len'].forEach(function (id) { $(id).addEventListener('input', render); });
+  render();
+})();
+</script>
+</body>
+</html>
