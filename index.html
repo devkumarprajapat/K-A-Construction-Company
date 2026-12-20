@@ -1060,18 +1060,31 @@ input:focus,textarea:focus{outline:2px solid #FB923C;outline-offset:1px}
 })();
 
 </script>
-
-
-<script id="ka-mail">(function(){
+<style id="ka-copy-css">
+.ka-copy{position:relative;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin-left:10px;vertical-align:middle;border:1px solid #57534E;border-radius:8px;background:#292524;color:#D6D3D1;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .15s}
+.ka-copy:hover{background:#EA580C;border-color:#EA580C;color:#fff;transform:translateY(-1px)}
+.ka-copy:active{transform:scale(.92)}
+.ka-copy:focus-visible{outline:2px solid #EA580C;outline-offset:2px}
+.ka-copy svg{width:16px;height:16px;transition:transform .25s}
+.ka-copy .ka-ok{display:none}
+.ka-copy.done{background:#16A34A;border-color:#16A34A;color:#fff}
+.ka-copy.done .ka-cp{display:none}.ka-copy.done .ka-ok{display:block;animation:kaPop .3s ease}
+.ka-copy .ka-tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);background:#fff;color:#1C1917;font:600 12px/1 system-ui,sans-serif;padding:6px 9px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.ka-copy .ka-tip:after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:#fff}
+.ka-copy:hover .ka-tip,.ka-copy.done .ka-tip{opacity:1;transform:translate(-50%,0)}
+@keyframes kaPop{0%{transform:scale(.4)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+</style><script id="ka-mail">(function(){
 var mobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-function setup(){document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){
+var ICON='<svg class="ka-cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="ka-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+function hi(){return (document.documentElement.lang||'').indexOf('hi')===0}
+function setup(){document.querySelectorAll('a[href^="mailto:"],a[data-ka-mail]').forEach(function(a){
  if(a.dataset.kaMail)return;a.dataset.kaMail='1';var addr=a.getAttribute('href').slice(7);
  if(!mobile){a.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(addr);a.target='_blank';a.rel='noopener';}
  var b=document.createElement('button');b.type='button';b.className='ka-copy';
- var hi=(document.documentElement.lang||'').indexOf('hi')===0;b.textContent=hi?'कॉपी':'Copy';
- b.setAttribute('aria-label','Copy email address');
- b.style.cssText='margin-left:10px;padding:3px 10px;font:600 12px/1.4 inherit;border:1px solid #78716C;border-radius:4px;background:transparent;color:#D6D3D1;cursor:pointer;vertical-align:middle';
- b.onclick=function(){var done=function(){var t=b.textContent;b.textContent=hi?'कॉपी हो गया':'Copied';setTimeout(function(){b.textContent=t},1500)};
+ b.setAttribute('aria-label','Copy email address');b.innerHTML=ICON+'<span class="ka-tip"></span>';
+ var tip=b.querySelector('.ka-tip');var label=function(){tip.textContent=hi()?'ईमेल कॉपी करें':'Copy email'};label();
+ b.addEventListener('mouseenter',function(){if(!b.classList.contains('done'))label()});
+ b.onclick=function(){var done=function(){b.classList.add('done');tip.textContent=hi()?'कॉपी हो गया!':'Copied!';clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove('done');label()},1800)};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(addr).then(done,function(){prompt('Email',addr)})}else{prompt('Email',addr)}};
  a.insertAdjacentElement('afterend',b);});}
 if(document.readyState!=='loading')setup();else document.addEventListener('DOMContentLoaded',setup);
