@@ -1062,4 +1062,19 @@ input:focus,textarea:focus{outline:2px solid #FB923C;outline-offset:1px}
 </script>
 
 
+<script id="ka-mail">(function(){
+var mobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+function setup(){document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){
+ if(a.dataset.kaMail)return;a.dataset.kaMail='1';var addr=a.getAttribute('href').slice(7);
+ if(!mobile){a.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(addr);a.target='_blank';a.rel='noopener';}
+ var b=document.createElement('button');b.type='button';b.className='ka-copy';
+ var hi=(document.documentElement.lang||'').indexOf('hi')===0;b.textContent=hi?'कॉपी':'Copy';
+ b.setAttribute('aria-label','Copy email address');
+ b.style.cssText='margin-left:10px;padding:3px 10px;font:600 12px/1.4 inherit;border:1px solid #78716C;border-radius:4px;background:transparent;color:#D6D3D1;cursor:pointer;vertical-align:middle';
+ b.onclick=function(){var done=function(){var t=b.textContent;b.textContent=hi?'कॉपी हो गया':'Copied';setTimeout(function(){b.textContent=t},1500)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(addr).then(done,function(){prompt('Email',addr)})}else{prompt('Email',addr)}};
+ a.insertAdjacentElement('afterend',b);});}
+if(document.readyState!=='loading')setup();else document.addEventListener('DOMContentLoaded',setup);
+new MutationObserver(function(){setup()}).observe(document.documentElement,{childList:true,subtree:true});
+})();</script>
 </body></html>
